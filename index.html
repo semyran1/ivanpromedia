@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Иван Панюшкин — продюсер · режиссёр · сценарист</title>
+<meta name="description" content="Продюсер и режиссёр видеоконтента: 150+ YouTube-каналов, 70M+ просмотров, запуски с нуля и продакшен полного цикла. Кейсы с цифрами внутри.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ИТЕРАЦИЯ 3 «ПЕПЕЛ + КРАСНЫЙ»: светлый пепельный канвас,
+   плоские плашки с крупными радиусами, ультражирный кондесед,
+   красный — только статистика и действия (YouTube-красный).
+   Референсы: Caldera (канвас/стат-карточки/пилюли),
+   Orderful (дисциплина акцента, 3-up метрики),
+   Bento (бенто-плашки, плотный дисплей, анимации).
+   ============================================================ */
+:root{
+  --ash:#e2e2df;        /* канвас — пепельный */
+  --lime:#f7f6f2;       /* светлая плашка */
+  --paper:#ffffff;      /* белая плашка */
+  --carbon:#161616;     /* тёмная плашка/футер */
+  --ink:#0a0a0b;        /* текст */
+  --gray:#55565a;       /* вторичный текст */
+  --mist:#8b8c90;       /* приглушённые подписи */
+  --hairline:rgba(10,10,11,.09);
+  --red:#e62117;        /* крупные заливки: стат-карточки, CTA */
+  --red-hot:#ff0000;    /* мелкие сигналы: play, точки, чипы */
+  --disp:'Alumni Sans',Impact,sans-serif;
+  --sans:'Inter',-apple-system,sans-serif;
+  --r-plate:40px;       /* крупные плашки */
+  --r-card:20px;        /* карточки роликов */
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ash);color:var(--ink);
+  font-family:var(--sans);font-weight:400;
+  font-size:16.5px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:#fff}
+b,strong{font-weight:600}
+
+/* дисплей-шрифт */
+.disp{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+
+/* микро-лейблы (eyebrow) */
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--ash) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--hairline)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--disp);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.03em}
+.logo i{color:var(--red-hot);font-style:normal}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);transition:color .2s ease}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;background:var(--paper);border-radius:999px;padding:3px}
+.lang button{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:none;border:none;color:var(--mist);padding:6px 13px;border-radius:999px;cursor:pointer;transition:.2s ease}
+.lang button.on{background:var(--carbon);color:#fff}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:10px 4px}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4.5px 0;border-radius:2px;transition:.25s ease}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ---------- кнопки ---------- */
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:600;font-size:15px;border-radius:999px;padding:15px 28px;transition:transform .2s var(--ease),background .2s ease}
+.cta-btn::after{content:"→"}
+.cta-btn:hover{background:#c81b12;transform:translateY(-2px)}
+.ghost-btn{display:inline-flex;align-items:center;border:1.5px solid var(--ink);color:var(--ink);font-size:15px;font-weight:600;border-radius:999px;padding:13.5px 26px;transition:background .2s ease,transform .2s var(--ease)}
+.ghost-btn:hover{background:var(--paper);transform:translateY(-2px)}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 34px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.hero-left{display:flex;flex-direction:column;justify-content:center}
+.role-pill{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;background:var(--paper);border-radius:999px;padding:9px 18px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.role-pill i{width:8px;height:8px;border-radius:50%;background:var(--red-hot);animation:blink 1.6s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-size:clamp(64px,10.5vw,148px);margin:22px 0 6px;max-width:12ch}
+.iam{font-size:clamp(17px,2vw,21px);color:var(--gray);margin-top:2px}
+.iam .w{display:inline-block;color:var(--ink);font-weight:600;border-bottom:2px solid var(--red);min-width:9ch}
+.tagline{margin-top:16px;max-width:480px;font-size:17px;color:var(--gray)}
+.hero-cta{display:flex;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+
+/* hero-бенто справа */
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.b-cell{border-radius:var(--r-plate);overflow:hidden;position:relative;transition:transform .3s var(--ease)}
+.b-cell:hover{transform:translateY(-4px) rotate(-.4deg)}
+.b-photo{grid-row:1/3}
+.b-photo img{width:100%;height:100%;object-fit:cover;object-position:55% 32%;display:block;min-height:280px}
+.b-red{background:var(--red);color:#fff;padding:26px 24px;display:flex;flex-direction:column;justify-content:flex-end;min-height:170px}
+.b-red .halftone{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.4) 1.3px,transparent 1.4px);background-size:11px 11px;-webkit-mask-image:linear-gradient(215deg,#000 12%,transparent 55%);mask-image:linear-gradient(215deg,#000 12%,transparent 55%);pointer-events:none}
+.b-red .n{font-family:var(--disp);font-weight:800;font-size:clamp(44px,4.6vw,64px);line-height:.9}
+.b-red .l{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:6px}
+.b-dark{background:var(--carbon);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px}
+.b-dark .n{font-family:var(--disp);font-weight:800;font-size:clamp(30px,3vw,42px);line-height:.9}
+.b-dark .l{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-top:5px}
+
+/* ---------- бегущая лента ниш ---------- */
+.tape{background:var(--carbon);color:#fff;overflow:hidden;margin-top:44px;border-radius:999px}
+.tape-in{display:flex;white-space:nowrap;width:max-content;animation:tape 80s linear infinite;padding:13px 0}
+.tape span{font-family:var(--disp);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.06em;padding:0 18px;display:inline-flex;align-items:center;gap:18px}
+.tape i{width:7px;height:7px;border-radius:50%;background:var(--red-hot);flex:none}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- стат-карточки ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat{border-radius:var(--r-plate);padding:30px 26px;position:relative;overflow:hidden;transition:transform .3s var(--ease)}
+.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(46px,4.8vw,72px);line-height:.9;font-variant-numeric:tabular-nums}
+.stat .l{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.stat.s-red{background:var(--red);color:#fff}
+.stat.s-red .l{opacity:.85}
+.stat.s-red .halftone{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1.2px,transparent 1.3px);background-size:10px 10px;-webkit-mask-image:linear-gradient(200deg,#000 8%,transparent 50%);mask-image:linear-gradient(200deg,#000 8%,transparent 50%);pointer-events:none}
+.stat.s-paper{background:var(--paper)}
+.stat.s-paper .l{color:var(--gray)}
+.stat.s-dark{background:var(--carbon);color:#fff}
+.stat.s-dark .l{opacity:.65}
+
+/* ---------- секции ---------- */
+section{padding:96px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.sec-num{display:inline-flex;background:var(--red);color:#fff;border-radius:999px;padding:6px 15px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.sec-title{font-size:clamp(44px,6.4vw,84px)}
+.sec-sub{margin-top:12px;font-size:17px;color:var(--gray);max-width:560px}
+
+/* кейс-плита */
+.case{background:var(--lime);border-radius:var(--r-plate);padding:clamp(26px,4vw,44px);margin-top:30px}
+.case-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.case-top img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}
+.case-top .t{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.2vw,40px);line-height:.95}
+.niche{display:inline-flex;background:var(--paper);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.role{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-top:14px}
+.desc{margin-top:12px;max-width:640px;font-size:16.5px;color:var(--gray)}
+.desc b{color:var(--ink)}
+
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:820px}
+.metric .v{font-family:var(--disp);font-weight:800;font-size:clamp(34px,3.8vw,56px);line-height:.92;font-variant-numeric:tabular-nums}
+.metric .l{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-top:7px;padding-top:7px;border-top:2px solid var(--red)}
+
+/* карточки роликов */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:block;background:var(--paper);border-radius:var(--r-card);overflow:hidden;transition:transform .3s var(--ease)}
+.card:hover{transform:translateY(-5px) rotate(-.4deg)}
+.cov{position:relative}
+.im{position:relative;aspect-ratio:16/9;overflow:hidden;background:#d6d6d2}
+.im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease)}
+.card:hover .im img{transform:scale(1.04)}
+.im .sw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.im .sw.on{opacity:1}
+.play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:var(--red-hot);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .3s var(--ease);z-index:2}
+.play::after{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.card:hover .play{opacity:1;transform:scale(1)}
+.chip{position:absolute;z-index:2;bottom:10px;left:10px;background:var(--red);color:#fff;border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:600;letter-spacing:.04em}
+.card .t{font-size:14.5px;font-weight:500;line-height:1.4;padding:13px 16px 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .m{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:0 16px 15px;margin-top:4px}
+
+/* канал-карточки */
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.ch{display:flex;flex-direction:column;gap:14px;background:var(--paper);border-radius:var(--r-card);padding:22px;transition:transform .3s var(--ease)}
+.ch:hover{transform:translateY(-5px) rotate(.4deg)}
+.ch .head{display:flex;align-items:center;gap:13px}
+.ch img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.ch .t{font-size:15.5px;font-weight:600;line-height:1.25}
+.ch .m{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin-top:3px}
+.ch .num{display:flex;gap:22px;border-top:1px solid var(--hairline);padding-top:13px}
+.ch .num b{display:block;font-family:var(--disp);font-weight:800;font-size:26px;line-height:.95}
+.ch .num span{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mist)}
+
+/* широкие канал-строки («с нуля») */
+.ch-stack{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.ch-wide{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;background:var(--paper);border-radius:var(--r-card);padding:24px 28px;transition:transform .3s var(--ease)}
+.ch-wide:hover{transform:translateY(-4px)}
+.ch-wide .head{display:flex;align-items:center;gap:14px;min-width:220px}
+.ch-wide img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.ch-wide .t{font-size:16px;font-weight:600;line-height:1.25}
+.ch-wide .m{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin-top:3px}
+.ch-wide .d{font-size:14.5px;color:var(--gray);max-width:520px}
+.ch-wide .num{display:flex;gap:28px;flex:none}
+.ch-wide .num b{display:block;font-family:var(--disp);font-weight:800;font-size:32px;line-height:.95}
+.ch-wide .num span{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);display:block;max-width:130px}
+
+/* подзаголовки групп видео */
+.group-label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:34px}
+.group-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red-hot);flex:none}
+.group-label+.grid{margin-top:16px}
+
+/* вертикальные рилс-карточки */
+.reels{grid-template-columns:repeat(5,minmax(0,1fr))}
+.reels .im{aspect-ratio:9/16}
+.footnote{margin-top:22px;font-size:14.5px;color:var(--gray);border-left:3px solid var(--red);padding-left:14px;max-width:560px}
+
+/* instagram-плейсхолдеры */
+.ig-im{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#efeeea,#e0dfdb)}
+.ig-im svg{opacity:.55}
+
+/* ---------- обо мне ---------- */
+.polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.pola{border-radius:var(--r-plate);overflow:hidden;background:var(--paper);transition:transform .3s var(--ease)}
+.pola:hover{transform:translateY(-4px) rotate(.4deg)}
+.pola img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pola .cap{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding:13px 18px}
+.about-cols{display:grid;grid-template-columns:1.2fr .9fr;gap:40px;margin-top:38px}
+.about-cols p{margin-bottom:18px;font-size:16.5px;color:var(--gray)}
+.about-cols p b{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.facts span{display:inline-flex;align-items:center;gap:9px;background:var(--paper);border-radius:999px;padding:11px 18px;font-size:13px;font-weight:500}
+.facts span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red-hot);flex:none}
+
+/* ---------- футер ---------- */
+footer{margin-top:110px;background:var(--carbon);color:#fff;border-radius:var(--r-plate) var(--r-plate) 0 0;padding:84px 0 0}
+.credits{display:flex;flex-direction:column;gap:5px}
+.credits .row{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.credits .row b{color:rgba(255,255,255,.8)}
+.foot-phrase{font-size:clamp(48px,7vw,104px);margin-top:30px;max-width:900px;color:#fff}
+.foot-phrase i{font-style:normal;color:var(--red-hot)}
+.foot-cta{display:flex;align-items:center;gap:12px;margin-top:38px;flex-wrap:wrap}
+.foot-cta .ghost-btn{border-color:rgba(255,255,255,.5);color:#fff}
+.foot-cta .ghost-btn:hover{background:rgba(255,255,255,.08)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.1);margin-top:70px;padding:22px 0 26px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-stagger>*{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv-stagger.in>*{opacity:1;transform:none}
+.rv-stagger.in>*:nth-child(1){transition-delay:.04s}.rv-stagger.in>*:nth-child(2){transition-delay:.11s}
+.rv-stagger.in>*:nth-child(3){transition-delay:.18s}.rv-stagger.in>*:nth-child(4){transition-delay:.25s}
+.rv-stagger.in>*:nth-child(5){transition-delay:.32s}.rv-stagger.in>*:nth-child(6){transition-delay:.39s}
+.rv-stagger.in>*:nth-child(7){transition-delay:.46s}.rv-stagger.in>*:nth-child(8){transition-delay:.53s}
+
+/* появление hero при загрузке */
+.boot{opacity:0;transform:translateY(20px);animation:bootIn .9s var(--ease) forwards}
+@keyframes bootIn{to{opacity:1;transform:none}}
+.boot.d1{animation-delay:.05s}.boot.d2{animation-delay:.15s}.boot.d3{animation-delay:.25s}
+.boot.d4{animation-delay:.35s}.boot.d5{animation-delay:.45s}.boot.d6{animation-delay:.3s}
+
+/* ---------- адаптив ---------- */
+@media(max-width:1080px){
+  .g4{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .bento{grid-template-columns:1fr 1fr}
+  .b-photo{grid-row:auto}
+  .b-photo img{min-height:200px}
+}
+@media(max-width:820px){
+  .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--ash);border-bottom:1px solid var(--hairline);max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .nav-links.open{max-height:320px}
+  .nav-links a{padding:15px 28px;border-top:1px solid var(--hairline)}
+  .burger{display:block}
+  .grid,.g4,.channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch-wide{grid-template-columns:1fr;gap:14px}
+  .about-cols{grid-template-columns:1fr;gap:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:560px){
+  .grid,.g4,.channels,.polas,.bento{grid-template-columns:1fr}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding:72px 0 0}
+  .hero{padding:48px 0 24px}
+}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.rv-stagger>*{opacity:1;transform:none;transition:none}
+  .boot{animation:none;opacity:1;transform:none}
+  .tape-in{animation:none}
+  .role-pill i{animation:none}
+  .b-cell:hover,.stat:hover,.card:hover,.ch:hover,.pola:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">ivanpromedia<i>.</i></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#flagships" data-i18n="nav_flag"></a>
+      <a href="#zero" data-i18n="nav_zero"></a>
+      <a href="#production" data-i18n="nav_prod"></a>
+      <a href="#about" data-i18n="nav_about"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang">
+        <button id="lang-ru" onclick="setLang('ru')">ru</button>
+        <button id="lang-en" onclick="setLang('en')">en</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" style="padding-top:56px">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="role-pill boot d1"><i></i><span data-i18n="hero_pill"></span></span>
+          <h1 class="disp boot d2" id="hero-name"></h1>
+          <div class="iam boot d3"><span id="hero-pre"></span><span class="w" id="hero-word"></span></div>
+          <p class="tagline boot d4" data-i18n="hero_tagline"></p>
+          <div class="hero-cta boot d5">
+            <a class="cta-btn" href="#contact" data-i18n="cta_go"></a>
+            <a class="ghost-btn" href="#flagships" data-i18n="cta_cases"></a>
+          </div>
+        </div>
+        <div class="bento boot d6">
+          <div class="b-cell b-photo"><img src="assets/photo_hero.jpg" alt="Иван Панюшкин"></div>
+          <div class="b-cell b-red"><span class="halftone"></span>
+            <span class="n"><span data-count="70">70</span>M+</span>
+            <span class="l" data-i18n="bento_views"></span>
+          </div>
+          <div class="b-cell b-dark">
+            <span class="n"><span data-count="4000">4 000</span>+</span>
+            <span class="l" data-i18n="bento_channels"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- лента ниш -->
+      <div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div></div>
+
+      <!-- стат-карточки -->
+      <div class="stats rv-stagger">
+        <div class="stat s-red"><span class="halftone"></span><b><span data-count="150">150</span>+</b><span class="l" data-i18n="st1"></span></div>
+        <div class="stat s-paper"><b><span data-count="40">40</span>+</b><span class="l" data-i18n="st2"></span></div>
+        <div class="stat s-dark"><b><span data-count="10">10</span>+</b><span class="l" data-i18n="st3"></span></div>
+        <div class="stat s-red"><span class="halftone"></span><b><span data-count="4">4</span></b><span class="l" data-i18n="st4"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФЛАГМАНЫ -->
+  <section id="flagships">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title disp" data-i18n="flag_h2"></h2>
+      </div>
+
+      <!-- truspro -->
+      <div class="case rv" id="case-trus">
+        <div class="case-top">
+          <img src="assets/ch_truspro.jpg" alt="Юлия Трус">
+          <div><div class="t" data-i18n="trus_t"></div></div>
+          <span class="niche" data-i18n="trus_niche"></span>
+        </div>
+        <div class="role" data-i18n="flag_role"></div>
+        <div class="desc" data-i18n-html="trus_desc"></div>
+        <div class="metrics">
+          <div class="metric"><div class="v"><span data-count="250000">250 000</span></div><div class="l" data-i18n="trus_m1"></div></div>
+          <div class="metric"><div class="v">1,1M</div><div class="l" data-i18n="trus_m2"></div></div>
+          <div class="metric"><div class="v">243K</div><div class="l" data-i18n="trus_m3"></div></div>
+        </div>
+        <div class="grid rv-stagger" id="trus-grid"></div>
+      </div>
+
+      <!-- гухман -->
+      <div class="case rv" id="case-gukhman">
+        <div class="case-top">
+          <img src="assets/ch_gukhman.jpg" alt="Дмитрий Гухман">
+          <div><div class="t" data-i18n="guk_t"></div></div>
+          <span class="niche" data-i18n="guk_niche"></span>
+        </div>
+        <div class="role" data-i18n="flag_role"></div>
+        <div class="desc" data-i18n-html="guk_desc"></div>
+        <div class="metrics">
+          <div class="metric"><div class="v">4M</div><div class="l" data-i18n="guk_m1"></div></div>
+          <div class="metric"><div class="v"><span data-count="679000">679 000</span></div><div class="l" data-i18n="guk_m2"></div></div>
+          <div class="metric"><div class="v">4</div><div class="l" data-i18n="guk_m3"></div></div>
+        </div>
+        <div class="grid rv-stagger" id="gukhman-grid"></div>
+      </div>
+
+      <!-- конников -->
+      <div class="case rv" id="case-konnikov">
+        <div class="case-top">
+          <img src="assets/ch_konnikov.jpg" alt="Олег Конников">
+          <div><div class="t" data-i18n="kon_t"></div></div>
+          <span class="niche" data-i18n="kon_niche"></span>
+        </div>
+        <div class="role" data-i18n="flag_role"></div>
+        <div class="desc" data-i18n-html="kon_desc"></div>
+        <div class="metrics">
+          <div class="metric"><div class="v"><span data-count="300000">300 000</span></div><div class="l" data-i18n="kon_m1"></div></div>
+          <div class="metric"><div class="v">3</div><div class="l" data-i18n="kon_m2"></div></div>
+          <div class="metric"><div class="v">114 000</div><div class="l" data-i18n="kon_m3"></div></div>
+        </div>
+        <div class="grid rv-stagger" id="konnikov-grid"></div>
+      </div>
+
+      <!-- высоцкий -->
+      <div class="case rv" id="case-vysotsky">
+        <div class="case-top">
+          <div><div class="t" data-i18n="vys_t"></div></div>
+          <span class="niche" data-i18n="vys_niche"></span>
+        </div>
+        <div class="role" data-i18n="flag_role"></div>
+        <div class="desc" data-i18n-html="vys_desc"></div>
+        <div class="metrics">
+          <div class="metric"><div class="v"><span data-count="170000">170 000</span></div><div class="l" data-i18n="vys_m1"></div></div>
+          <div class="metric"><div class="v">50%</div><div class="l" data-i18n="vys_m2"></div></div>
+          <div class="metric"><div class="v">73%</div><div class="l" data-i18n="vys_m3"></div></div>
+        </div>
+        <div class="grid g4 rv-stagger" id="vysotsky-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- С НУЛЯ -->
+  <section id="zero">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title disp" data-i18n="zero_h2"></h2>
+      </div>
+
+      <!-- ЕД ПРО — расширенный кейс -->
+      <div class="case rv" id="case-edpro">
+        <div class="case-top">
+          <img src="assets/ch_edpro.jpg" alt="EDPRO Нутрициология">
+          <div><div class="t" data-i18n="ed_t"></div></div>
+          <span class="niche" data-i18n="ed_niche"></span>
+        </div>
+        <div class="role" data-i18n="flag_role"></div>
+        <div class="desc" data-i18n-html="ed_desc"></div>
+        <div class="metrics">
+          <div class="metric"><div class="v"><span data-count="60000">60 000</span></div><div class="l" data-i18n="ed_m1"></div></div>
+          <div class="metric"><div class="v">7+M</div><div class="l" data-i18n="ed_m2"></div></div>
+          <div class="metric"><div class="v">2,3M</div><div class="l" data-i18n="ed_m3"></div></div>
+        </div>
+        <div class="grid rv-stagger" id="edpro-grid"></div>
+      </div>
+
+      <div class="ch-stack rv-stagger" id="zero-channels"></div>
+    </div>
+  </section>
+
+  <!-- ПРОДАКШЕН -->
+  <section id="production">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title disp" data-i18n="prod_h2"></h2>
+      </div>
+      <p class="sec-sub rv" data-i18n="prod_sub"></p>
+      <div class="case rv" id="case-villas">
+        <div class="case-top">
+          <div><div class="t" data-i18n="av_t"></div></div>
+          <span class="niche" data-i18n="av_niche"></span>
+        </div>
+        <div class="role" data-i18n="av_role"></div>
+        <div class="desc" data-i18n-html="av_desc"></div>
+        <div class="metrics">
+          <div class="metric"><div class="v"><span data-count="15000" data-prefix="+">+15 000</span></div><div class="l" data-i18n="av_m1"></div></div>
+          <div class="metric"><div class="v"><span data-count="10000" data-prefix="+">+10 000</span></div><div class="l" data-i18n="av_m2"></div></div>
+          <div class="metric"><div class="v">$1M</div><div class="l" data-i18n="av_m3"></div></div>
+        </div>
+        <div class="footnote" data-i18n-html="av_note"></div>
+        <div class="group-label" data-i18n="gr_films"></div>
+        <div class="grid rv-stagger" id="villas-films"></div>
+        <div class="group-label" data-i18n="gr_en"></div>
+        <div class="grid rv-stagger" id="villas-en"></div>
+        <div class="group-label" data-i18n="gr_founder"></div>
+        <div class="grid rv-stagger" id="villas-founder"></div>
+        <div class="group-label" data-i18n="gr_reels"></div>
+        <div class="grid reels rv-stagger" id="villas-ig"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОБО МНЕ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title disp" data-i18n="ab_h2"></h2>
+      </div>
+      <div class="polas rv-stagger">
+        <div class="pola"><img src="assets/photo_1.jpg" alt=""><div class="cap" data-i18n="ph1"></div></div>
+        <div class="pola"><img src="assets/photo_lama.jpg" alt="" style="object-position:50% 50%"><div class="cap" data-i18n="ph2"></div></div>
+        <div class="pola"><img src="assets/photo_usa.jpg" alt="" style="object-position:50% 24%"><div class="cap" data-i18n="ph3"></div></div>
+      </div>
+      <div class="about-cols rv">
+        <div>
+          <p data-i18n-html="ab_p1"></p>
+          <p data-i18n-html="ab_p2"></p>
+          <p data-i18n-html="ab_p3"></p>
+        </div>
+        <div class="facts">
+          <span data-i18n="f1"></span>
+          <span data-i18n="f2"></span>
+          <span data-i18n="f3"></span>
+          <span data-i18n="f4"></span>
+          <span data-i18n="f5"></span>
+          <span data-i18n="f8"></span>
+          <span data-i18n="f6"></span>
+          <span data-i18n="f7"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="credits rv">
+      <div class="row" data-i18n-html="cr1"></div>
+      <div class="row" data-i18n-html="cr2"></div>
+      <div class="row" data-i18n-html="cr3"></div>
+    </div>
+    <div class="foot-phrase disp rv" data-i18n-html="foot_phrase"></div>
+    <div class="foot-cta rv">
+      <a class="cta-btn" href="https://t.me/ivanpromedia" target="_blank" rel="noopener" data-i18n="foot_tg"></a>
+      <a class="ghost-btn" href="https://www.instagram.com/ivanpromedia" target="_blank" rel="noopener">instagram</a>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n-html="foot_c"></span>
+      <span data-i18n="foot_made"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ДАННЫЕ. Добавить работу = дописать запись в массив.
+   ============================================================ */
+const I18N = {
+ru:{
+  nav_flag:"кейсы", nav_zero:"с нуля", nav_prod:"продакшен", nav_about:"обо мне", nav_contact:"контакты",
+  hero_pill:"recording",
+  hero_tagline:"10 лет создаю видео, которые помогают бизнесу: экспертный контент, запуски каналов с нуля и продакшен полного цикла.",
+  cta_go:"обсудить проект",
+  cta_cases:"смотреть кейсы",
+  bento_views:"просмотров на каналах клиентов",
+  bento_channels:"видео на youtube и instagram",
+  tape:["психология","стоматология","недвижимость","строительство","мотошкола","саморазвитие","косметология","нумерология","образование","визы и легализация","драгоценности","производство","музыка","бизнес","йога","тренажёрный зал","питание","сексология","лыжный спорт","воспитание и семья","инвестиции","маркетинг","продюсирование","коучинг","канализация","финансовая грамотность","пластическая хирургия","травматология","бухгалтерия","нейрографика","программирование","наука","напольные покрытия","детское развитие","криптовалюта","nft","остеопатия","маркетплейсы","seo","шахматы"],
+  st1:"youtube-каналов",
+  st2:"ниш — от психологии до недвижимости, от медицины до программирования",
+  st3:"стран",
+  st4:"языка производства контента",
+  flag_h2:"кейсы",
+  flag_role:"режиссёр · сценарист · креативный продюсер",
+  trus_t:"Юлия Трус",
+  trus_niche:"бизнес · предпринимательство",
+  trus_desc:"Перезапустили канал после большого перерыва — и почти сразу получили крутой результат. Видео <b>70 000–80 000 просмотров, новые заявки и продажи</b>, а для спикера съёмка перестала быть чем-то выматывающим и тяжёлым.",
+  trus_m1:"просмотров — видео об актуальной ситуации в бизнесе",
+  trus_m2:"просмотров за 4 месяца",
+  trus_m3:"подписчиков у канала",
+  guk_t:"Дмитрий Гухман",
+  guk_niche:"психология · сексология",
+  guk_desc:"С самого старта работы получилось поймать идеальный рабочий симбиоз — как итог <b>несколько видео-миллионников</b>, десятки видео на сотни тысяч просмотров и огромное количество довольных клиентов с YouTube-канала Дмитрия.",
+  guk_m1:"просмотров за 1 месяц работы",
+  guk_m2:"подписчиков на канале",
+  guk_m3:"видео — больше миллиона",
+  kon_t:"Олег Конников",
+  kon_niche:"стоматология · dental concept",
+  kon_desc:"Экспертный канал стоматолога: объясняем сложные медицинские темы простым языком и привлекаем <b>стабильный поток клиентов в клинику</b>. 3 года продуктивной работы через тысячи километров — все съёмки ведутся удалённо.",
+  kon_m1:"в среднем просмотров на канале в месяц",
+  kon_m2:"года совместной работы",
+  kon_m3:"подписчиков у канала",
+  zero_h2:"каналы с нуля",
+  ed_t:"EDPRO",
+  ed_niche:"нутрициология · академия",
+  ed_desc:"EDPRO — большая образовательная академия. Создали канал по нутрициологии: <b>за год — 60 000 подписчиков и 7+ млн просмотров</b>, включая три ролика-миллионника и стабильный поток клиентов с YouTube.",
+  ed_m1:"подписчиков за год",
+  ed_m2:"просмотров за год",
+  ed_m3:"просмотров — лучший ролик",
+  vys_t:"Александр Высоцкий",
+  vys_niche:"бизнес · саморазвитие",
+  vys_desc:"Экспертные видео на 30+ минут: масштабный ресёрч, разбор научных исследований, текст под суфлёр — чтобы звучало как живая речь.",
+  vys_m1:"просмотров в месяц",
+  vys_m2:"среднее удержание",
+  vys_m3:"удержание на 0:30",
+  prod_h2:"продакшен",
+  prod_sub:"Когда видео не ограничивается одним YouTube, а нужна система по производству контента на все площадки.",
+  av_t:"Alex Villas Group",
+  av_niche:"недвижимость · бали",
+  av_role:"руководитель видеопродакшена · команда 10 человек",
+  av_desc:"Два года работал режиссёром с основателем холдинга Алексом Штефаном: рилсы с моей режиссурой и сценариями привлекали инвестиции в строительство. Затем год руководил видеопродакшеном всего холдинга — <b>30+ рилс в месяц на трёх языках и 6–8 YouTube-видео</b>, от идеи до аналитики.",
+  av_m1:"подписчиков на канале холдинга",
+  av_m2:"подписчиков IG основателя",
+  av_m3:"инвестиций привлечено видео",
+  av_note:"бонус: англоязычный канал холдинга в узкой нише доходной недвижимости — <b>45 000 просмотров на первых 5 видео</b>",
+  gr_films:"мини-фильмы о комплексах",
+  gr_en:"en-канал холдинга",
+  gr_founder:"канал основателя",
+  gr_reels:"instagram · reels",
+  ab_h2:"это я",
+  ph1:"съёмка док-фильма о комплексе №7",
+  ph2:"съёмка интервью с тибетским ламой",
+  ph3:"удалённая съёмка — сша",
+  ab_p1:"За 10 лет в видеопроизводстве я успел поработать во всех ключевых ролях и сделал тысячи видео. Моя основная экспертиза — <b>продюсирование, режиссура и сценарии</b>. Работаю с любыми форматами: от вирусной рекламы до документалистики, но больше всего сил именно в экспертном контенте и видео-эссе для YouTube.",
+  ab_p2:"Я не делаю «просто видео». Для меня видео — <b>инструмент под конкретную цель</b>: бизнес-задачу или самореализацию автора. Пять лет я сам был в кадре и знаю, каково находиться по ту сторону камеры; последние четыре года помогаю спикерам донести свои мысли до мира максимально эффективно.",
+  ab_p3:"Я веду <b>полный цикл производства</b>: от формулировки задачи и понимания бизнеса до выпуска и аналитики. Под каждый проект собираю команду под нужный бюджет и формат и лично работаю со спикером на всех этапах.",
+  f1:"40+ ниш",
+  f2:"150+ youtube-каналов",
+  f3:"десятки видео-миллионников",
+  f4:"сотни видео со 100k+ просмотров",
+  f5:"10+ стран",
+  f8:"4+ языка производства",
+  f6:"оптимизация воронки продаж",
+  f7:"нейросети в пайплайне",
+  cr1:"продюсер — <b>Иван Панюшкин</b>",
+  cr2:"режиссура — <b>Иван Панюшкин</b>",
+  cr3:"сценарий — <b>тоже он</b>",
+  foot_phrase:'это ваша дверь в <i>проявленность</i> — просто постучите',
+  foot_tg:"написать в telegram",
+  foot_c:"© 2026 · <b>ИП Панюшкин Иван</b>",
+  foot_made:"свет · камера · мотор",
+},
+en:{
+  nav_flag:"cases", nav_zero:"from zero", nav_prod:"production", nav_about:"about", nav_contact:"contact",
+  hero_pill:"recording",
+  hero_tagline:"For 10 years I've been making videos that grow businesses: expert content, YouTube channels launched from zero, and full-cycle production.",
+  cta_go:"discuss a project",
+  cta_cases:"see the cases",
+  bento_views:"views on client channels",
+  bento_channels:"videos on youtube & instagram",
+  tape:["psychology","dentistry","real estate","construction","moto school","self-growth","cosmetology","numerology","education","visas & relocation","jewelry","manufacturing","music","business","yoga","gym","nutrition","sexology","ski sport","parenting & family","investments","marketing","producing","coaching","sewage systems","financial literacy","plastic surgery","traumatology","accounting","neurographics","programming","science","flooring","child development","crypto","nft","osteopathy","marketplaces","seo","chess"],
+  st1:"youtube channels",
+  st2:"niches — from psychology to real estate, medicine to programming",
+  st3:"countries",
+  st4:"languages of production",
+  flag_h2:"cases",
+  flag_role:"director · scriptwriter · creative producer",
+  trus_t:"Yulia Trus",
+  trus_niche:"business · entrepreneurship",
+  trus_desc:"We relaunched the channel after a long pause — and got a strong result almost immediately. Videos at <b>70,000–80,000 views, new leads and sales</b>, and shooting stopped feeling draining and heavy for the speaker.",
+  trus_m1:"views — the video on the state of business",
+  trus_m2:"views in 4 months",
+  trus_m3:"channel subscribers",
+  guk_t:"Dmitry Gukhman",
+  guk_niche:"psychology · sexology",
+  guk_desc:"From the very start we caught a perfect working symbiosis — the result: <b>several million-view videos</b>, dozens of videos with hundreds of thousands of views, and a stream of happy clients from Dmitry's YouTube channel.",
+  guk_m1:"views in 1 month of work",
+  guk_m2:"channel subscribers",
+  guk_m3:"videos over a million",
+  kon_t:"Oleg Konnikov",
+  kon_niche:"dentistry · dental concept",
+  kon_desc:"A dentist's expert channel: we explain complex medical topics in plain language and bring <b>a steady stream of patients to the clinic</b>. 3 years of productive work across thousands of kilometers — every shoot is run remotely.",
+  kon_m1:"average monthly views on the channel",
+  kon_m2:"years of collaboration",
+  kon_m3:"channel subscribers",
+  zero_h2:"channels from zero",
+  ed_t:"EDPRO",
+  ed_niche:"nutrition · academy",
+  ed_desc:"EDPRO is a large educational academy. We built their nutrition channel: <b>60,000 subscribers and 7+ million views in a year</b>, including three million-view videos and a steady stream of clients from YouTube.",
+  ed_m1:"subscribers in a year",
+  ed_m2:"views in a year",
+  ed_m3:"views — best video",
+  vys_t:"Alexander Vysotsky",
+  vys_niche:"business · self-growth",
+  vys_desc:"Expert videos of 30+ minutes: deep research, scientific studies unpacked, teleprompter scripts that still sound like live speech.",
+  vys_m1:"views per month",
+  vys_m2:"average retention",
+  vys_m3:"retention at 0:30",
+  prod_h2:"production",
+  prod_sub:"For when video goes beyond YouTube and you need a content production system for every platform.",
+  av_t:"Alex Villas Group",
+  av_niche:"real estate · bali",
+  av_role:"head of video production · team of 10",
+  av_desc:"For two years I directed for the holding's founder Alex Shtefan: reels with my directing and scripts brought in construction investments. Then for a year I ran video production for the whole holding — <b>30+ reels a month in three languages plus 6–8 YouTube videos</b>, from idea to analytics.",
+  av_m1:"subscribers to the holding's channel",
+  av_m2:"subscribers to the founder's IG",
+  av_m3:"investments attracted by video",
+  av_note:"bonus: the holding's English-language channel in the narrow income-property niche — <b>45,000 views across the first 5 videos</b>",
+  gr_films:"complex mini-films",
+  gr_en:"the holding's en channel",
+  gr_founder:"founder's channel",
+  gr_reels:"instagram · reels",
+  ab_h2:"this is me",
+  ph1:"shooting a documentary on Complex №7",
+  ph2:"shooting an interview with a Tibetan lama",
+  ph3:"remote shoot — usa",
+  ab_p1:"In 10 years of video production I've worked every key role and made thousands of videos. My core expertise is <b>producing, directing and scriptwriting</b>. I work with any format — from viral ads to documentary — but most of my energy goes into expert content and video essays for YouTube.",
+  ab_p2:"I don't make 'just videos'. To me, video is <b>a tool for a specific goal</b>: a business objective or the author's self-realization. I spent five years on camera myself and know what it's like on the other side of the lens; for the last four I've helped speakers deliver their ideas to the world as effectively as possible.",
+  ab_p3:"I run the <b>full production cycle</b>: from framing the task and understanding the business to release and analytics. For every project I assemble a team to fit the budget and format, and work with the speaker personally at every stage.",
+  f1:"40+ niches",
+  f2:"150+ youtube channels",
+  f3:"dozens of million-view videos",
+  f4:"hundreds of videos above 100k views",
+  f5:"10+ countries",
+  f8:"4+ production languages",
+  f6:"sales funnel optimization",
+  f7:"ai in the pipeline",
+  cr1:"produced by <b>Ivan Panyushkin</b>",
+  cr2:"directed by <b>Ivan Panyushkin</b>",
+  cr3:"written by <b>the same guy</b>",
+  foot_phrase:"this is your door to <i>being seen</i> — just knock",
+  foot_tg:"message on telegram",
+  foot_c:"© 2026 · <b>Sole proprietor Ivan Panyushkin</b>",
+  foot_made:"lights · camera · action",
+},
+};
+
+const HERO = {
+  name:{ru:'иван<br>панюшкин',en:'ivan<br>panyushkin'},
+  pre:{ru:"я — ",en:"i am — "},
+  roles:{ru:["продюсер","режиссёр","сценарист","креатор"],en:["producer","director","scriptwriter","creator"]},
+};
+
+const TRUS = [
+  {cover:"assets/yt_9bGINZIqDWQ.jpg",href:"https://www.youtube.com/watch?v=9bGINZIqDWQ",t:"Давайте откровенно — бизнес в ж@пе! Об этом не принято говорить",b:{ru:"250K просмотров",en:"250K views"}},
+  {cover:"assets/yt_V34gmAsu_NY.jpg",href:"https://www.youtube.com/watch?v=V34gmAsu_NY",t:"Как открыть бизнес в 2026 году? Всё для новичка в одном видео",b:{ru:"80K просмотров",en:"80K views"}},
+  {cover:"assets/yt_MkzFE9bOLl0.jpg",href:"https://www.youtube.com/watch?v=MkzFE9bOLl0",t:"Если бы я начинала с нуля в 2026 году — пошаговый план",b:{ru:"70K просмотров",en:"70K views"}},
+];
+
+const GUKHMAN = [
+  {cover:"assets/yt_svIuoX6NBhs.jpg",href:"https://www.youtube.com/watch?v=svIuoX6NBhs",t:"ТОП-10 самых чувствительных зон на теле мужчины",b:{ru:"2,1M просмотров",en:"2.1M views"}},
+  {cover:"assets/yt_lWVJrVL0eJo.jpg",href:"https://www.youtube.com/watch?v=lWVJrVL0eJo",t:"Размер и количество партнёров — есть ли связь?",b:{ru:"1,8M просмотров",en:"1.8M views"}},
+  {cover:"assets/yt_WkB688bqZsY.jpg",href:"https://www.youtube.com/watch?v=WkB688bqZsY",t:"10 правил идеального поцелуя от сексолога",b:{ru:"1M просмотров",en:"1M views"}},
+];
+
+const KONNIKOV = [
+  {cover:"assets/yt_SOBTqq8P0pg.jpg",href:"https://www.youtube.com/watch?v=SOBTqq8P0pg",t:"Протезирование вкладкой или коронкой — что лучше? Отвечает стоматолог",b:{ru:"800K просмотров",en:"800K views"}},
+  {cover:"assets/yt_KgGFayF3LeQ.jpg",href:"https://www.youtube.com/watch?v=KgGFayF3LeQ",t:"3 бесполезные процедуры в стоматологии. Не тратьте деньги",b:{ru:"700K просмотров",en:"700K views"}},
+  {cover:"assets/yt_0cGR9PKajbQ.jpg",href:"https://www.youtube.com/watch?v=0cGR9PKajbQ",t:"Уменьшилась десна и оголяются корни зубов. Рецессия десны",b:{ru:"520K просмотров",en:"520K views"}},
+];
+
+const EDPRO = [
+  {cover:"assets/yt_E3xU3NCBy2w.jpg",href:"https://www.youtube.com/watch?v=E3xU3NCBy2w",t:"Забудь о вздутии живота и газах! Как избавиться от метеоризма",b:{ru:"2,3M просмотров",en:"2.3M views"}},
+  {cover:"assets/yt_ajFgJXRrbnQ.jpg",href:"https://www.youtube.com/watch?v=ajFgJXRrbnQ",t:"Съешь и беги в туалет. Как избавиться от запора без таблеток",b:{ru:"1,1M просмотров",en:"1.1M views"}},
+  {cover:"assets/yt_yK2WzUVNV1k.jpg",href:"https://www.youtube.com/watch?v=yK2WzUVNV1k",t:"9 основных признаков онкологии. Как распознать рак?",b:{ru:"1M просмотров",en:"1M views"}},
+];
+
+const ZERO_CH = [
+  {img:"assets/ch_korneeva.jpg",href:"https://www.youtube.com/@tatyana_music_ballet",t:"Татьяна Корнеева",m:{ru:"спорт · растяжка",en:"sports · stretching"},
+   d:{ru:"Запустили канал о растяжке с нуля: уже первые 6 видео набрали от 100 до 400 тысяч просмотров каждое и быстро собрали каналу живую аудиторию.",en:"Launched a stretching channel from zero: the very first 6 videos collected 100–400K views each and quickly built a live audience."},
+   v:"33 000",l:{ru:"подписчиков за 4 месяца",en:"subs in 4 months"},v2:"6",l2:{ru:"видео 100–400k просмотров",en:"videos at 100–400k views"}},
+  {img:"assets/ch_tochka.jpg",href:"https://www.youtube.com/@tochkaresheny",t:"Точка решений",m:{ru:"септики · инженерия",en:"septic systems"},
+   d:{ru:"Септики и автономная канализация — супер-узкая ниша, в которой видео стабильно набирают сотни тысяч просмотров и приводят клиентов напрямую из YouTube.",en:"Septic and autonomous sewage systems — a hyper-narrow niche where videos steadily collect hundreds of thousands of views and bring clients straight from YouTube."},
+   v:"100–900K",l:{ru:"просмотров на видео",en:"views per video"},v2:"8",l2:{ru:"видео · клиенты из yt",en:"videos · clients from yt"}},
+  {img:"assets/ch_egiazarova.jpg",href:"https://www.youtube.com/@Kristina_Egiazarova_Kod",t:"Кристина Егиазарова",m:{ru:"нумерология",en:"numerology"},
+   d:{ru:"Канал о нумерологии, выращенный с нуля: 8 видео по 100–330 тысяч просмотров и больше 60 000 подписчиков за первые полгода работы.",en:"A numerology channel grown from zero: 8 videos at 100–330K views and 60,000+ subscribers within the first six months."},
+   v:"60 000+",l:{ru:"подписчиков за полгода",en:"subs in six months"},v2:"8",l2:{ru:"видео 100–330k просмотров",en:"videos at 100–330k views"}},
+];
+
+const VYSOTSKY = [
+  {cover:"assets/yt_SJ_JQs2ABG8.jpg",href:"https://www.youtube.com/watch?v=SJ_JQs2ABG8",t:"ЭТО понимает лишь 3% людей. Уже ничего не будет, как раньше",m:{ru:"32 мин",en:"32 min"},b:{ru:"125K просмотров",en:"125K views"}},
+  {cover:"assets/yt_dlC-p2mNQ8Y.jpg",href:"https://www.youtube.com/watch?v=dlC-p2mNQ8Y",t:"Как оценить уровень современного руководителя — 7 критериев",m:{ru:"34 мин",en:"34 min"},b:{ru:"65K просмотров",en:"65K views"}},
+  {cover:"assets/yt_r1lEGCzuyUI.jpg",href:"https://www.youtube.com/watch?v=r1lEGCzuyUI",t:"Об этом никому нельзя рассказывать — 5 мудрых советов",m:{ru:"30 мин",en:"30 min"},b:{ru:"55K просмотров",en:"55K views"}},
+  {cover:"assets/yt_VipSmtkE9QQ.jpg",href:"https://www.youtube.com/watch?v=VipSmtkE9QQ",t:"Если вам около 40 лет — срочно посмотрите это видео",m:{ru:"36 мин",en:"36 min"},b:{ru:"55K просмотров",en:"55K views"}},
+];
+
+const VILLAS_FILMS = [
+  {cover:"assets/yt_gCzXDGqKjG0.jpg",href:"https://www.youtube.com/watch?v=gCzXDGqKjG0",t:{ru:"Самый большой комплекс на Бали — 300+ юнитов и $100 млн",en:"Bali's biggest complex — 300+ units, $100M"}},
+  {cover:"assets/yt_ppNxskIhSw8.jpg",href:"https://www.youtube.com/watch?v=ppNxskIhSw8",t:{ru:"Строительство вилл на Бали: вся правда о трудностях и победах",en:"Building villas in Bali: the honest story"}},
+  {cover:"assets/yt_l7QjPrFj1gg.jpg",href:"https://www.youtube.com/watch?v=l7QjPrFj1gg",t:{ru:"Как мы потеряли $300 000 и превратили Бали в мекку инвесторов",en:"How we lost $300,000 and turned it around"}},
+];
+const VILLAS_EN = [
+  {cover:"assets/yt_hxZKEFk8X3E.jpg",href:"https://www.youtube.com/watch?v=hxZKEFk8X3E",t:"Bali's Hidden Gem: 14.5% Annual Returns on Luxury Villas"},
+  {cover:"assets/yt_3AZdZq1KSO0.jpg",href:"https://www.youtube.com/watch?v=3AZdZq1KSO0",t:"Nature-Inspired Architecture in Bali — Complex 5"},
+  {cover:"assets/yt_dxzsBc2IlLU.jpg",href:"https://www.youtube.com/watch?v=dxzsBc2IlLU",t:"Bali's Trendiest Townhouse: a $150K Investment"},
+];
+const VILLAS_FOUNDER = [
+  {cover:"assets/yt_PkER0a0UUsU.jpg",href:"https://www.youtube.com/watch?v=PkER0a0UUsU",t:{ru:"Жизнь на Бали: сколько стоит месяц рая — полный гайд",en:"Life in Bali: the full cost-of-paradise guide"}},
+  {cover:"assets/yt_4rAkp2aZl-Q.jpg",href:"https://www.youtube.com/watch?v=4rAkp2aZl-Q",t:{ru:"Как переехать на Бали: визы, жильё и комфортная жизнь",en:"Moving to Bali: visas, housing, comfort"}},
+];
+
+const VILLAS_IG = [
+  {cover:"assets/ig_reel1.jpg",href:"https://www.instagram.com/p/DDPZkNsBHL_/",t:{ru:"«Как всё начиналось» — личный бренд основателя",en:"'How it all began' — the founder's personal brand"}},
+  {cover:"assets/ig_reel2.jpg",href:"https://www.instagram.com/p/DCOx8IDNxVw/",t:{ru:"Рекламные рилсы — Complex №9 «Vulcano»",en:"Ad reels — Complex №9 'Vulcano'"}},
+  {cover:"assets/ig_reel3.jpg",href:"https://www.instagram.com/p/DDXG5cZzvU8/",t:{ru:"Рилсы, которые приводили инвесторов",en:"The reels that brought investors"}},
+  {cover:"assets/ig_reel4.jpg",href:"https://www.instagram.com/p/C-KjeM5N9RN/",t:{ru:"Торжественное открытие проекта",en:"The project's grand opening"}},
+  {cover:"assets/ig_reel5.jpg",href:"https://www.instagram.com/p/C9DnV8ZNKQb/",t:{ru:"Обзор виллы Smart Villa",en:"Smart Villa walkthrough"}},
+];
+
+/* ---------- рендер ---------- */
+const pick=(v,l)=>(v&&typeof v==="object"&&(v.ru||v.en))?(v[l]||v.ru):v;
+
+function cardHTML(it,lang){
+  const chip=it.b?`<span class="chip">${pick(it.b,lang)}</span>`:"";
+  const inner=it.ig
+    ?`<div class="im ig-im"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="1.4"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="#0a0a0b" stroke="none"/></svg></div>`
+    :`<div class="im"><img src="${it.cover}" alt="${pick(it.t,lang)}" loading="lazy"></div>`;
+  const slidesAttr=it.slides?` data-slides="${it.slides.join("|")}"`:"";
+  const clipAttr=it.clip?` data-clip="${it.clip}"`:"";
+  return `<a class="card" href="${it.href}" target="_blank" rel="noopener"${slidesAttr}${clipAttr}>
+    <div class="cov">${chip}<span class="play" aria-hidden="true"></span>${inner}</div>
+    <div class="t">${pick(it.t,lang)}</div>${it.m?`<div class="m">${pick(it.m,lang)}</div>`:""}
+  </a>`;
+}
+
+function chWideHTML(ch,lang){
+  return `<a class="ch-wide" href="${ch.href}" target="_blank" rel="noopener">
+    <div class="head"><img src="${ch.img}" alt="${ch.t}">
+    <div><div class="t">${ch.t}</div><div class="m">${pick(ch.m,lang)}</div></div></div>
+    <div class="d">${pick(ch.d,lang)}</div>
+    <div class="num">
+      <div><b>${ch.v}</b><span>${pick(ch.l,lang)}</span></div>
+      <div><b>${ch.v2}</b><span>${pick(ch.l2,lang)}</span></div>
+    </div>
+  </a>`;
+}
+
+function render(lang){
+  const t=I18N[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{if(t[el.dataset.i18n]!==undefined)el.textContent=t[el.dataset.i18n]});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{if(t[el.dataset.i18nHtml]!==undefined)el.innerHTML=t[el.dataset.i18nHtml]});
+
+  /* лента ниш: двойной контент для бесшовного цикла */
+  const tapeHTML=t.tape.map(x=>`<span><i></i>${x}</span>`).join("");
+  document.getElementById("tape").innerHTML=tapeHTML+tapeHTML;
+
+  renderHero(lang);
+
+  document.getElementById("trus-grid").innerHTML=TRUS.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("gukhman-grid").innerHTML=GUKHMAN.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("konnikov-grid").innerHTML=KONNIKOV.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("edpro-grid").innerHTML=EDPRO.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("zero-channels").innerHTML=ZERO_CH.map(ch=>chWideHTML(ch,lang)).join("");
+  document.getElementById("vysotsky-grid").innerHTML=VYSOTSKY.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("villas-films").innerHTML=VILLAS_FILMS.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("villas-en").innerHTML=VILLAS_EN.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("villas-founder").innerHTML=VILLAS_FOUNDER.map(it=>cardHTML(it,lang)).join("");
+  document.getElementById("villas-ig").innerHTML=VILLAS_IG.map(it=>cardHTML(it,lang)).join("");
+
+  document.getElementById("lang-ru").classList.toggle("on",lang==="ru");
+  document.getElementById("lang-en").classList.toggle("on",lang==="en");
+  document.title=lang==="ru"
+    ?"Иван Панюшкин — продюсер · режиссёр · сценарист"
+    :"Ivan Panyushkin — producer · director · scriptwriter";
+  const md=document.querySelector('meta[name="description"]');
+  if(md)md.content=lang==="ru"
+    ?"Продюсер и режиссёр видеоконтента: 150+ YouTube-каналов, 70M+ просмотров, запуски с нуля и продакшен полного цикла. Кейсы с цифрами внутри."
+    :"Video producer & director: 150+ YouTube channels, 70M+ views, zero-to-one launches and full-cycle production. Cases with numbers inside.";
+  initReveal();
+  initCount();
+}
+
+/* ---------- hero ---------- */
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let heroLang="ru",roleIdx=0;
+
+function renderHero(lang){
+  heroLang=lang;
+  document.getElementById("hero-name").innerHTML=pick(HERO.name,lang);
+  document.getElementById("hero-pre").textContent=pick(HERO.pre,lang);
+  document.getElementById("hero-word").textContent=HERO.roles[lang][roleIdx%HERO.roles[lang].length];
+}
+if(!reduceMotion){
+  setInterval(()=>{
+    roleIdx=(roleIdx+1)%HERO.roles[heroLang].length;
+    document.getElementById("hero-word").textContent=HERO.roles[heroLang][roleIdx];
+  },2200);
+}
+
+/* ---------- мобильное меню ---------- */
+(function(){
+  const burger=document.getElementById("burger");
+  const navLinks=document.getElementById("nav-links");
+  if(!burger||!navLinks)return;
+  const close=()=>{navLinks.classList.remove("open");burger.classList.remove("open");burger.setAttribute("aria-expanded","false");};
+  burger.addEventListener("click",()=>{
+    const open=navLinks.classList.toggle("open");
+    burger.classList.toggle("open",open);
+    burger.setAttribute("aria-expanded",String(open));
+  });
+  navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
+})();
+
+/* ---------- карточки: видео/слайды при наведении (клипы доложим позже) ---------- */
+function crossfade(imgA,imgB,srcs,interval){
+  let idx=0,active=0;
+  const els=[imgA,imgB];
+  els[0].src=srcs[0];els[0].classList.add("on");els[1].classList.remove("on");
+  if(reduceMotion||srcs.length<2)return null;
+  return setInterval(()=>{
+    idx=(idx+1)%srcs.length;
+    const next=1-active;
+    els[next].src=srcs[idx];els[next].classList.add("on");
+    els[active].classList.remove("on");
+    active=next;
+  },interval);
+}
+const cardTimers=new WeakMap();
+document.addEventListener("mouseover",e=>{
+  const card=e.target.closest(".card[data-slides],.card[data-clip]");
+  if(!card||cardTimers.has(card))return;
+  const im=card.querySelector(".im");
+  if(card.dataset.clip){
+    let v=im.querySelector("video.sw");
+    if(!v){v=document.createElement("video");v.className="sw";v.muted=true;v.loop=true;v.playsInline=true;v.preload="none";im.appendChild(v);}
+    if(v.getAttribute("src")!==card.dataset.clip){v.src=card.dataset.clip;v.load();}
+    const go=()=>{v.classList.add("on");v.play().catch(()=>{});};
+    if(v.readyState>=2)go();else v.addEventListener("canplay",go,{once:true});
+    cardTimers.set(card,{video:v});
+    return;
+  }
+  if(!card.dataset.slides)return;
+  let a=im.querySelector("img.sw.a"),b=im.querySelector("img.sw.b");
+  if(!a){
+    a=document.createElement("img");a.className="sw a";
+    b=document.createElement("img");b.className="sw b";
+    im.appendChild(a);im.appendChild(b);
+  }
+  cardTimers.set(card,{timer:crossfade(a,b,card.dataset.slides.split("|"),700)});
+});
+document.addEventListener("mouseout",e=>{
+  const card=e.target.closest(".card[data-slides],.card[data-clip]");
+  if(!card||card.contains(e.relatedTarget))return;
+  const entry=cardTimers.get(card);
+  if(!entry)return;
+  cardTimers.delete(card);
+  if(entry.video){entry.video.pause();entry.video.classList.remove("on");return;}
+  clearInterval(entry.timer);
+  card.querySelectorAll(".im img.sw").forEach(n=>n.remove());
+});
+
+/* ---------- reveal ---------- */
+function initReveal(){
+  document.querySelectorAll(".rv,.rv-stagger").forEach(el=>{
+    el.classList.remove("in");
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){el.classList.add("in");io.disconnect()}})},{threshold:.12});
+    io.observe(el);
+  });
+}
+
+/* ---------- count-up ---------- */
+function initCount(){
+  const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const target=+el.dataset.count,prefix=el.dataset.prefix||"";
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{
+      if(!e.isIntersecting)return;io.disconnect();
+      if(reduceMotion){el.textContent=prefix+fmt(target);return;}
+      const t0=performance.now(),dur=1300;
+      (function tick(now){
+        const p=Math.min((now-t0)/dur,1),ease=1-Math.pow(1-p,3);
+        el.textContent=prefix+fmt(target*ease);
+        if(p<1)requestAnimationFrame(tick);
+      })(t0);
+    })},{threshold:.5});
+    io.observe(el);
+  });
+}
+
+/* ---------- язык ---------- */
+function setLang(lang){
+  localStorage.setItem("ivan_lang",lang);
+  const u=new URL(location);u.searchParams.set("lang",lang);history.replaceState(null,"",u);
+  render(lang);
+}
+const urlLang=new URLSearchParams(location.search).get("lang");
+render(urlLang==="en"||urlLang==="ru"?urlLang:(localStorage.getItem("ivan_lang")||"ru"));
+</script>
+</body>
+</html>
